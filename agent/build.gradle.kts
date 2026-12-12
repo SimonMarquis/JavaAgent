@@ -37,10 +37,6 @@ fun Test.setupJavaAgent() {
     dependsOn(tasks.jar)
 }
 
-repositories {
-    mavenCentral()
-}
-
 dependencies {
     testRuntimeOnly(libs.junit.runtime)
     testImplementation(libs.junit.api)

@@ -8,4 +8,10 @@ pluginManagement {
 
 rootProject.name = "JavaAgent"
 
+dependencyResolutionManagement {
+    repositories {
+        mavenCentral()
+    }
+}
+
 include(":agent")
