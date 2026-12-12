@@ -33,8 +33,11 @@ tasks.test {
 
 fun Test.setupJavaAgent() {
     providers.gradleProperty("java_agent").orNull ?: return
-    jvmArgs("-javaagent:${tasks.jar.get().archiveFile.get().asFile.absolutePath}")
-    dependsOn(tasks.jar)
+    val agentJar = tasks.jar.flatMap { it.archiveFile }
+    inputs.files(agentJar)
+    doFirst {
+        jvmArgs("-javaagent:${agentJar.get().asFile.absolutePath}")
+    }
 }
 
 dependencies {
